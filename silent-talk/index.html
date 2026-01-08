@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SilentTalk - Two-way emoji and color based silent communication.">
+    <title>SilentTalk - Emoji Language</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="title-group">
+            <h1 class="app-title">SilentTalk</h1>
+            <div class="subtitle">Emoji · Color · Two-way · No sound</div>
+        </div>
+        <div class="toggle-group">
+            <button id="demoToggle" class="demo-toggle" aria-label="Toggle Demo Meaning">
+                <span class="demo-icon">👁‍🗨</span>
+                <span class="demo-label">Demo: OFF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Sender Panel -->
+        <section class="panel sender-panel" id="senderPanel">
+            <div class="panel-header">
+                <h2 class="panel-title">👤 Sender</h2>
+                <div class="panel-note">Build: WHO → WHAT → EXTRA</div>
+            </div>
+
+            <!-- Emoji Sentence Builder -->
+            <div class="sentence-builder">
+                <div class="builder-row">
+                    <div class="builder-label">WHO</div>
+                    <div class="symbol-row" id="whoRow" aria-label="Who emojis">
+                        <button class="symbol-btn" data-role="who" data-emoji="👤" aria-label="Person">👤</button>
+                        <button class="symbol-btn" data-role="who" data-emoji="👥" aria-label="Group">👥</button>
+                        <button class="symbol-btn" data-role="who" data-emoji="👉" aria-label="You">👉</button>
+                        <button class="symbol-btn" data-role="who" data-emoji="👶" aria-label="Child">👶</button>
+                        <button class="symbol-btn" data-role="who" data-emoji="🧓" aria-label="Elder">🧓</button>
+                    </div>
+                </div>
+                <div class="builder-row">
+                    <div class="builder-label">WHAT</div>
+                    <div class="symbol-row" id="whatRow" aria-label="What emojis">
+                        <button class="symbol-btn" data-role="what" data-emoji="🆘" aria-label="Help">🆘</button>
+                        <button class="symbol-btn" data-role="what" data-emoji="🚶" aria-label="Walk">🚶</button>
+                        <button class="symbol-btn" data-role="what" data-emoji="⏸️" aria-label="Pause">⏸️</button>
+                        <button class="symbol-btn" data-role="what" data-emoji="🍽️" aria-label="Food">🍽️</button>
+                        <button class="symbol-btn" data-role="what" data-emoji="🚑" aria-label="Ambulance">🚑</button>
+                    </div>
+                </div>
+                <div class="builder-row">
+                    <div class="builder-label">EXTRA</div>
+                    <div class="symbol-row" id="extraRow" aria-label="Extra emojis">
+                        <button class="symbol-btn" data-role="extra" data-emoji="📍" aria-label="Here">📍</button>
+                        <button class="symbol-btn" data-role="extra" data-emoji="🕒" aria-label="Time">🕒</button>
+                        <button class="symbol-btn" data-role="extra" data-emoji="🏠" aria-label="Home">🏠</button>
+                        <button class="symbol-btn" data-role="extra" data-emoji="🌧️" aria-label="Rain">🌧️</button>
+                        <button class="symbol-btn" data-role="extra" data-emoji="🔁" aria-label="Again">🔁</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sentence Display -->
+            <div class="message-display">
+                <div class="message-label">Emoji sentence</div>
+                <div class="sequence-display" id="senderSequence">
+                    <span class="empty-message">Tap symbols to build</span>
+                </div>
+            </div>
+
+            <!-- Sender Reply View (shows receiver's reply) -->
+            <div class="sender-reply-section" id="senderReplySection">
+                <div class="message-label">Receiver reply</div>
+                <div class="sender-reply-box" id="senderReplyBox">
+                    <span class="empty-message">No reply yet</span>
+                </div>
+            </div>
+
+            <!-- Emotion Selector -->
+            <div class="emotion-panel">
+                <div class="message-label">Emotion color</div>
+                <div class="emotion-row" id="emotionRow" aria-label="Emotion colors">
+                    <button class="emotion-dot emotion-red" data-emotion="panic" aria-label="Red panic"></button>
+                    <button class="emotion-dot emotion-orange" data-emotion="urgent" aria-label="Orange urgent"></button>
+                    <button class="emotion-dot emotion-yellow" data-emotion="concern" aria-label="Yellow concern"></button>
+                    <button class="emotion-dot emotion-blue" data-emotion="calm" aria-label="Blue calm"></button>
+                    <button class="emotion-dot emotion-green" data-emotion="normal" aria-label="Green normal"></button>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-buttons">
+                <button class="action-btn clear-btn" id="senderClear">Clear</button>
+                <button class="action-btn send-btn" id="senderSend">Send →</button>
+            </div>
+
+            <div class="status-display" id="senderStatus"></div>
+        </section>
+
+        <!-- Receiver Panel -->
+        <section class="panel receiver-panel" id="receiverPanel">
+            <div class="panel-header">
+                <h2 class="panel-title">👥 Receiver</h2>
+                <div class="panel-note">View translation → Reply</div>
+            </div>
+
+            <!-- Received Sentence -->
+            <div class="message-display">
+                <div class="message-label">Emoji sentence</div>
+                <div class="sequence-display" id="receiverSequence">
+                    <span class="empty-message">Waiting...</span>
+                </div>
+            </div>
+
+            <!-- Translation Display -->
+            <div class="translation-display" id="translationDisplay">
+                <div class="translation-text" id="translationText">
+                    <span class="empty-message">Waiting for message...</span>
+                </div>
+            </div>
+
+            <!-- Emotion View -->
+            <div class="message-display">
+                <div class="message-label">Emotion</div>
+                <div class="emotion-view" id="receiverEmotionView"></div>
+            </div>
+
+            <!-- Reply Buttons -->
+            <div class="reply-panel" id="replyPanel">
+                <div class="reply-label">Reply to sender</div>
+                <div class="reply-buttons">
+                    <button class="reply-btn reply-understood" data-reply="understood" aria-label="I understand">
+                        <span class="reply-icon">✅</span>
+                        <span class="reply-text">I understand</span>
+                    </button>
+                    <button class="reply-btn reply-help" data-reply="help" aria-label="Help is coming">
+                        <span class="reply-icon">🕒</span>
+                        <span class="reply-text">Help is coming</span>
+                    </button>
+                    <button class="reply-btn reply-repeat" data-reply="repeat" aria-label="Please repeat">
+                        <span class="reply-icon">❓</span>
+                        <span class="reply-text">Please repeat</span>
+                    </button>
+                    <button class="reply-btn reply-cannot" data-reply="cannot" aria-label="I cannot help">
+                        <span class="reply-icon">❌</span>
+                        <span class="reply-text">I cannot help</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="status-display" id="receiverStatus"></div>
+        </section>
+    </main>
+
+    <!-- Feedback Overlay -->
+    <div class="feedback-overlay" id="feedbackOverlay">
+        <div class="feedback-message" id="feedbackMessage"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
